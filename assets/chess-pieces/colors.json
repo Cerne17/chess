@@ -1,0 +1,62 @@
+{
+  "circuit": {
+    "light_piece": {
+      "body": "#f3e7c9",
+      "outline": "#2b1c12",
+      "accent": "#b85f24"
+    },
+    "dark_piece": {
+      "body": "#202652",
+      "outline": "#dff7f4",
+      "accent": "#4fd8cf"
+    },
+    "board": {
+      "light_square": "#d9d4bd",
+      "dark_square": "#4f7a63"
+    },
+    "ui": {
+      "background": "#f4efe2",
+      "text": "#1d2521"
+    }
+  },
+  "fleet": {
+    "light_piece": {
+      "body": "#ffc15c",
+      "outline": "#3d1f00",
+      "accent": "#8a3d00"
+    },
+    "dark_piece": {
+      "body": "#0c2733",
+      "outline": "#6ff7ee",
+      "accent": "#6ff7ee"
+    },
+    "board": {
+      "light_square": "#9aa3cf",
+      "dark_square": "#4a5590"
+    },
+    "ui": {
+      "background": "#0b0e20",
+      "text": "#e9ecff"
+    }
+  },
+  "arcane": {
+    "light_piece": {
+      "body": "#f2d27a",
+      "outline": "#3d2a05",
+      "accent": "#8c5a00"
+    },
+    "dark_piece": {
+      "body": "#3b2163",
+      "outline": "#e8d8ff",
+      "accent": "#c08bff"
+    },
+    "board": {
+      "light_square": "#bdb7a9",
+      "dark_square": "#6b675f"
+    },
+    "ui": {
+      "background": "#e8e4da",
+      "text": "#1f1b26"
+    }
+  }
+}
