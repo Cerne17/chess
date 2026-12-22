@@ -5,44 +5,61 @@ int main(int argc, char** argv)
   constexpr int kWIDTH = 720;
   constexpr int kHEIGHT = 720;
   constexpr float kSIZE = 90.0f;
+  constexpr float kSTART = 315.0f;
   constexpr float kSPEED = 300.0f;
 
-  InitWindow(kWIDTH, kHEIGHT, "Fundamentals");
+  InitWindow(kWIDTH, kHEIGHT, "Sprites");
   SetTargetFPS(60);
 
-  Rectangle square{ 315.0f, 315.0f, kSIZE, kSIZE };
+  Texture2D king = LoadTexture(ASSETS_DIR "/circuit/png/light_king.png");
+  if (!IsTextureValid(king)) {
+    CloseWindow();
+    return 1;
+  }
+  GenTextureMipmaps(&king);
+  SetTextureFilter(king, TEXTURE_FILTER_TRILINEAR);
+
+  const Rectangle source{
+    0.0f, 0.0f, static_cast<float>(king.width), static_cast<float>(king.height)
+  };
+  Rectangle piece{ kSTART, kSTART, kSIZE, kSIZE };
   bool selected = false;
 
   while (!WindowShouldClose()) {
     const float step = kSPEED * GetFrameTime();
+
     if (IsKeyDown(KEY_RIGHT))
-      square.x += step;
+      piece.x += step;
     if (IsKeyDown(KEY_LEFT))
-      square.x -= step;
+      piece.x -= step;
     if (IsKeyDown(KEY_UP))
-      square.y -= step;
+      piece.y -= step;
     if (IsKeyDown(KEY_DOWN))
-      square.y += step;
+      piece.y += step;
 
     if (IsKeyDown(KEY_R)) {
-      square.x = 315.0f;
-      square.y = 315.0f;
+      piece.x = 315.0f;
+      piece.y = 315.0f;
     }
 
     const Vector2 mouse = GetMousePosition();
-    const bool hovered = CheckCollisionPointRec(mouse, square);
+    const bool hovered = CheckCollisionPointRec(mouse, piece);
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
       selected = hovered;
 
     BeginDrawing();
-    ClearBackground(RAYWHITE);
-    DrawRectangleRec(square, selected ? ORANGE : DARKGREEN);
+    ClearBackground(Color{ 79, 122, 99, 255 });
+    if (selected)
+      DrawRectangleRec(piece, Fade(YELLOW, 0.45));
+    DrawTexturePro(king, source, piece, Vector2{ 0.0f, 0.0f }, 0.0f, WHITE);
     if (hovered)
-      DrawRectangleLinesEx(square, 4.0f, BLACK);
+      DrawRectangleLinesEx(piece, 4.0f, BLACK);
     DrawText(
-      TextFormat("mouse: %.0f, %.0f", mouse.x, mouse.y), 10, 10, 20, DARKGRAY);
+      TextFormat("mouse: %.0f, %.0f", mouse.x, mouse.y), 10, 10, 20, RAYWHITE);
     EndDrawing();
   }
+
+  UnloadTexture(king);
   CloseWindow();
   return 0;
 }

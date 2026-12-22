@@ -17,3 +17,4 @@ target_link_libraries(chess PRIVATE raylib)
 add_custom_command(TARGET chess POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:chess>/assets)
+target_compile_definitions(chess PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/assets")
