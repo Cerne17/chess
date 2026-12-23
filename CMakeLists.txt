@@ -12,7 +12,7 @@ FetchContent_Declare(raylib
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(raylib)
 
-add_executable(chess src/main.cpp)
+add_executable(chess src/main.cpp src/board.cpp)
 target_link_libraries(chess PRIVATE raylib)
 add_custom_command(TARGET chess POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

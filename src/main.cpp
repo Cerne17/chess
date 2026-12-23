@@ -1,3 +1,4 @@
+#include "board.hpp"
 #include "raylib.h"
 
 int main(int argc, char** argv)
@@ -48,7 +49,12 @@ int main(int argc, char** argv)
       selected = hovered;
 
     BeginDrawing();
-    ClearBackground(Color{ 79, 122, 99, 255 });
+    // ClearBackground(Color{ 79, 122, 99, 255 });
+    DrawBoard(kWIDTH,
+              kHEIGHT,
+              80.0f,
+              Color{ 255, 255, 255, 255 },
+              Color{ 0, 0, 0, 255 });
     if (selected)
       DrawRectangleRec(piece, Fade(YELLOW, 0.45));
     DrawTexturePro(king, source, piece, Vector2{ 0.0f, 0.0f }, 0.0f, WHITE);
