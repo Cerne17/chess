@@ -2,8 +2,4 @@
 
 #include "raylib.h"
 
-void DrawBoard(const int kWIDTH,
-               const int kHEIGHT,
-               const float kSQUARESIZE,
-               Color WhiteColor,
-               Color DarkColor);
+void DrawBoard(Vector2 origin, float squareSize, Color light, Color dark);

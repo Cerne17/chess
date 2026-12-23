@@ -1,19 +1,16 @@
 #include "board.hpp"
 #include "raylib.h"
 
-void DrawBoard(const int kWIDTH,
-               const int kHEIGHT,
-               const float kSQUARESIZE,
-               Color WhiteColor,
-               Color DarkColor)
+void DrawBoard(Vector2 origin, float squareSize, Color light, Color dark)
 {
-  const int h_square_amount = kWIDTH / kSQUARESIZE;
-  const int v_square_amount = kHEIGHT / kSQUARESIZE;
-  for (int row = 0; row < v_square_amount; ++row) {
-    for (int col = 0; col < h_square_amount; ++col) {
-      const Color color = (row + col) % 2 == 0 ? WhiteColor : DarkColor;
-      DrawRectangle(
-        col * kSQUARESIZE, row * kSQUARESIZE, kSQUARESIZE, kSQUARESIZE, color);
+  const int kBoardSize = 8;
+
+  for (int row = 0; row < kBoardSize; ++row) {
+    for (int col = 0; col < kBoardSize; ++col) {
+      Color color = (row + col) % 2 == 0 ? light : dark;
+      const Vector2 position{ origin.x + col * squareSize,
+                              origin.y + row * squareSize };
+      DrawRectangleV(position, Vector2{ squareSize, squareSize }, color);
     }
   }
 }
