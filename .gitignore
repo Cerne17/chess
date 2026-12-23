@@ -2,5 +2,9 @@
 build/
 
 # MacOS system files
-.DS_STORE
-*/.DS_STORE
+.DS_Store
+*/.DS_Store
+
+# Code
+.cache/
+compile_commands.json
