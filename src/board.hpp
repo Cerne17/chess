@@ -1,5 +1,20 @@
 #pragma once
 
+#include "chess/types.hpp"
 #include "raylib.h"
+#include "ui/theme.hpp"
+#include <array>
 
-void DrawBoard(Vector2 origin, float squareSize, Color light, Color dark);
+namespace chess
+{
+  class Board
+  {
+  private:
+    std::array<Piece *, 64> _board_status;
+
+  public:
+    Board();
+    Board(const ui::Theme theme);
+    ~Board();
+  };
+} // namespace chess

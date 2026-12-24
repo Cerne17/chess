@@ -37,12 +37,21 @@ if(CHESS_SANITIZE)
 endif()
 
 # Targets ---------------------------------------------------------------------
+# Sources are discovered automatically. CONFIGURE_DEPENDS re-checks the globs on
+# every build, so added, removed or renamed files are picked up without a manual
+# reconfigure. src/chess/ goes into chess_core, everything else into the game.
+file(GLOB_RECURSE CHESS_CORE_SOURCES CONFIGURE_DEPENDS
+    src/chess/*.cpp src/chess/*.hpp)
+file(GLOB_RECURSE CHESS_APP_SOURCES CONFIGURE_DEPENDS
+    src/*.cpp src/*.hpp)
+list(REMOVE_ITEM CHESS_APP_SOURCES ${CHESS_CORE_SOURCES})
+
 # Game rules: no raylib dependency, so it can be tested on its own.
-add_library(chess_core STATIC src/chess/position.cpp)
+add_library(chess_core STATIC ${CHESS_CORE_SOURCES})
 target_include_directories(chess_core PUBLIC src)
 target_link_libraries(chess_core PRIVATE chess_options)
 
-add_executable(chess src/main.cpp src/board.cpp)
+add_executable(chess ${CHESS_APP_SOURCES})
 target_link_libraries(chess PRIVATE chess_core raylib chess_options)
 target_compile_definitions(chess PRIVATE ASSETS_DIR="${CMAKE_SOURCE_DIR}/assets")
 
